@@ -1,0 +1,64 @@
+# Fictional directory for Halden Outdoor Co. Read by SeedFileAccessProvider.
+# In production this would come from the identity provider, not a file.
+
+groups:
+  - id: all-staff
+    description: Every employee. Company-wide policies and FAQs.
+  - id: warehouse
+    description: Reno distribution center staff.
+  - id: warehouse-leads
+    description: Shift leads at the Reno distribution center.
+  - id: retail
+    description: Store staff.
+  - id: store-managers
+    description: Store managers.
+  - id: sales
+    description: B2B outfitter sales team.
+  - id: hr
+    description: People team.
+  - id: finance
+    description: Finance and accounting.
+  - id: leadership
+    description: Executive team.
+
+users:
+  - id: maya.okafor
+    name: Maya Okafor
+    role: Warehouse Associate, Reno DC
+    groups: [all-staff, warehouse]
+
+  - id: tomas.reyes
+    name: Tomas Reyes
+    role: Warehouse Shift Lead, Reno DC
+    groups: [all-staff, warehouse, warehouse-leads]
+
+  - id: priya.nair
+    name: Priya Nair
+    role: Store Manager, Portland Pearl
+    groups: [all-staff, retail, store-managers]
+
+  - id: ben.adler
+    name: Ben Adler
+    role: B2B Sales Associate
+    groups: [all-staff, retail, sales]
+
+  - id: lena.fischer
+    name: Lena Fischer
+    role: HR Business Partner
+    groups: [all-staff, hr]
+
+  - id: sam.whitaker
+    name: Sam Whitaker
+    role: Finance Analyst
+    groups: [all-staff, finance]
+
+  - id: jordan.ellis
+    name: Jordan Ellis
+    role: Chief Executive Officer
+    groups: [all-staff, leadership]
+
+  # Agency contractor with no groups at all: only documents shared with them by name.
+  - id: casey.lin
+    name: Casey Lin
+    role: Seasonal Contractor (StaffBridge agency)
+    groups: []
