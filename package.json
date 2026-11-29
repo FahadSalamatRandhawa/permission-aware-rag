@@ -13,6 +13,7 @@
     "db:migrate": "tsx scripts/migrate.ts",
     "seed": "tsx scripts/seed.ts",
     "corpus:check": "tsx scripts/check-corpus.ts",
+    "retrieve": "tsx scripts/retrieve.ts",
     "test": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
     "typecheck": "tsc --noEmit",
