@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { FakeEmbeddingProvider } from "../../src/providers/fake.js";
-import { OpenAIEmbeddingProvider } from "../../src/providers/openai.js";
+import { OpenAIChatProvider, OpenAIEmbeddingProvider } from "../../src/providers/openai.js";
 
 const cosine = (a: number[], b: number[]): number => a.reduce((s, x, i) => s + x * (b[i] ?? 0), 0);
 
@@ -83,5 +83,43 @@ describe("OpenAIEmbeddingProvider", () => {
     const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(jsonResponse(200, { data: [{ index: 0, embedding: [1, 0, 0] }] }));
     const p = new OpenAIEmbeddingProvider({ ...opts, fetch: fetchMock });
     await expect(p.embed(["a"])).rejects.toThrow(/3 dimensions, expected 2/);
+  });
+});
+
+describe("OpenAIChatProvider", () => {
+  const completion = { model: "gpt-4o-mini-2024-07-18", choices: [{ message: { content: "Hi [a-001#0]" }, finish_reason: "stop" }] };
+
+  it("sends system and user messages with no tools, and reports the serving model", async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(jsonResponse(200, completion));
+    const p = new OpenAIChatProvider({ apiKey: "k", model: "gpt-4o-mini", temperature: 0, fetch: fetchMock });
+    expect(await p.complete({ system: "S", user: "U", maxTokens: 100 })).toEqual({
+      text: "Hi [a-001#0]",
+      model: "gpt-4o-mini-2024-07-18",
+    });
+    const [url, init] = fetchMock.mock.calls[0] ?? [];
+    expect(url).toBe("https://api.openai.com/v1/chat/completions");
+    expect(JSON.parse(init?.body as string)).toEqual({
+      model: "gpt-4o-mini",
+      messages: [
+        { role: "system", content: "S" },
+        { role: "user", content: "U" },
+      ],
+      max_completion_tokens: 100,
+      temperature: 0,
+    });
+  });
+
+  it("omits temperature when not configured", async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(jsonResponse(200, completion));
+    await new OpenAIChatProvider({ apiKey: "k", model: "o-model", fetch: fetchMock }).complete({ system: "S", user: "U", maxTokens: 10 });
+    expect(JSON.parse(fetchMock.mock.calls[0]?.[1]?.body as string)).not.toHaveProperty("temperature");
+  });
+
+  it("treats a null message content as an empty answer", async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(
+      jsonResponse(200, { model: "m", choices: [{ message: { content: null }, finish_reason: "length" }] }),
+    );
+    const r = await new OpenAIChatProvider({ apiKey: "k", model: "m", fetch: fetchMock }).complete({ system: "S", user: "U", maxTokens: 10 });
+    expect(r.text).toBe("");
   });
 });
