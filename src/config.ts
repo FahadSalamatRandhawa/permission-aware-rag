@@ -23,6 +23,10 @@ const EnvSchema = z.object({
   HOST: z.string().default("127.0.0.1"),
   RETRIEVAL_K: z.coerce.number().int().min(1).max(20).default(6),
   ANSWER_MAX_TOKENS: z.coerce.number().int().min(50).max(4000).default(500),
+  /** The judge for the grounding suite. Defaults to the provider's chat model. */
+  EVAL_GRADER_MODEL: z.string().optional(),
+  /** Parallel promptfoo requests. Keep low on free tiers with per-minute limits. */
+  EVAL_CONCURRENCY: z.coerce.number().int().min(1).max(20).default(2),
   /** The unfiltered baseline. Off unless explicitly enabled for evaluation runs. */
   ALLOW_NAIVE_MODE: flag,
 });

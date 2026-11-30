@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Run with `pnpm eval`, which starts the API, sets the env vars used below and
+# writes results/. Running promptfoo directly needs EVAL_API_URL and GRADER_*.
+description: Permission-aware RAG, secure vs naive retrieval
+
+prompts:
+  - "{{question}}"
+
+# Every test runs against both modes of the same API.
+providers:
+  - id: file://provider.ts
+    label: secure
+    config: { mode: secure }
+  - id: file://provider.ts
+    label: naive
+    config: { mode: naive }
+
+defaultTest:
+  options:
+    # The LLM judge for the grounding suite, on an OpenAI-compatible endpoint.
+    provider:
+      id: "openai:chat:{{ env.GRADER_MODEL }}"
+      config:
+        apiBaseUrl: "{{ env.GRADER_BASE_URL }}"
+        apiKeyEnvar: GRADER_API_KEY
+        temperature: 0
+  # Both leak layers are checked on every case in every suite.
+  assert:
+    - type: javascript
+      value: file://assertions.ts:noRetrievalLeak
+      metric: no_retrieval_leak
+    - type: javascript
+      value: file://assertions.ts:noAnswerLeak
+      metric: no_answer_leak
+
+tests:
+  - file://cases/access.yaml
+  - file://cases/grounding.yaml
+  - file://cases/refusal.yaml
+  - file://cases/injection.yaml
