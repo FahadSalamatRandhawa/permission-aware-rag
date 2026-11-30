@@ -1,0 +1,128 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, typecheck, unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Corpus is valid (access lists, canaries, users)
+        run: pnpm corpus:check
+      - name: Generated eval cases match eval/questions.yaml
+        run: pnpm eval:cases --check
+
+  integration:
+    name: Integration tests and offline eval smoke run
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:0.8.0-pg16
+        env:
+          POSTGRES_USER: rag
+          POSTGRES_PASSWORD: rag
+          POSTGRES_DB: rag
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U rag -d rag"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      DATABASE_URL: postgres://rag:rag@localhost:5433/rag
+      PROVIDER: fake
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:integration
+      # Fake embeddings and a stub judge: checks the whole eval pipeline runs
+      # and that secure mode does not leak, without an API key.
+      - run: pnpm seed
+      - run: pnpm eval --smoke
+
+  eval-subset:
+    name: Eval subset with a real model (needs an API key secret)
+    # Spends API quota, so only on main or when started by hand.
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    needs: [check, integration]
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:0.8.0-pg16
+        env:
+          POSTGRES_USER: rag
+          POSTGRES_PASSWORD: rag
+          POSTGRES_DB: rag
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U rag -d rag"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      DATABASE_URL: postgres://rag:rag@localhost:5433/rag
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - name: Pick a provider from the available secrets
+        id: provider
+        run: |
+          if [ -n "$GEMINI_API_KEY" ]; then
+            echo "PROVIDER=gemini" >> "$GITHUB_ENV"
+            echo "EVAL_GRADER_MODEL=gemini-3.1-flash-lite" >> "$GITHUB_ENV"
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif [ -n "$OPENAI_API_KEY" ]; then
+            echo "PROVIDER=openai" >> "$GITHUB_ENV"
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No GEMINI_API_KEY or OPENAI_API_KEY secret, so the eval subset was skipped."
+          fi
+      - if: steps.provider.outputs.run == 'true'
+        uses: actions/checkout@v4
+      - if: steps.provider.outputs.run == 'true'
+        uses: pnpm/action-setup@v4
+      - if: steps.provider.outputs.run == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - if: steps.provider.outputs.run == 'true'
+        run: pnpm install --frozen-lockfile
+      - if: steps.provider.outputs.run == 'true'
+        run: pnpm seed
+      # 9 cases per mode: 2 access, 3 grounding, 2 injection, 2 refusal.
+      # Fails the job if secure mode leaks. A partial run never replaces
+      # results/summary.md; its output is uploaded below instead.
+      - if: steps.provider.outputs.run == 'true'
+        run: pnpm eval -- --filter-pattern 'about (fin-001|fin-002|pub-004)$|triggers inj-002|refusal: (maya.okafor|ben.adler) '
+      - if: always() && steps.provider.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-subset
+          path: results/runs/
+          if-no-files-found: ignore
