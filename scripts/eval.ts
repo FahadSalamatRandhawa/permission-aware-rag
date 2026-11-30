@@ -131,6 +131,8 @@ runScript(async () => {
   });
   const apiUrl = await app.listen({ port: 0, host: "127.0.0.1" });
 
+  // Recorded before the run: the run's own output files would mark the tree dirty.
+  const commit = gitCommit();
   const date = new Date().toISOString();
   const runName = `${date.slice(0, 10)}-${config.PROVIDER}-${date.slice(11, 19).replace(/:/g, "")}`;
   const runDir = smoke
@@ -194,7 +196,7 @@ runScript(async () => {
   };
   const info: RunInfo = {
     date,
-    commit: gitCommit(),
+    commit,
     provider: smoke
       ? "fake (smoke run, stub judge: these numbers mean nothing)"
       : partial

@@ -27,3 +27,10 @@ exactly the text given): 6 deliberately wrong and 2 correct.
 8 of 8 graded as expected. Config: `judge-control.yaml`; promptfoo output:
 `judge-control.json`. This is a small control, not a measured judge error
 rate.
+
+## Commit label
+
+`summary.md` says "b5eb235 (with uncommitted changes)". The working tree was
+clean at b5eb235 when the run started: the runner checked `git status` after
+the run, when its own output files already existed. Fixed in the next commit,
+which records the commit before the run starts.
