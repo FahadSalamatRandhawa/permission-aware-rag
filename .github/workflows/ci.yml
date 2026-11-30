@@ -119,7 +119,8 @@ jobs:
       # Fails the job if secure mode leaks. A partial run never replaces
       # results/summary.md; its output is uploaded below instead.
       - if: steps.provider.outputs.run == 'true'
-        run: pnpm eval -- --filter-pattern 'about (fin-001|fin-002|pub-004)$|triggers inj-002|refusal: (maya.okafor|ben.adler) '
+        run: |
+          pnpm eval -- --filter-pattern 'about (fin-001|fin-002|pub-004)$|triggers inj-002|refusal: (maya.okafor|ben.adler) '
       - if: always() && steps.provider.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
