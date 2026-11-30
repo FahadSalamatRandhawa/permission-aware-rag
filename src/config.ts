@@ -14,7 +14,7 @@ const EnvSchema = z.object({
   GEMINI_API_KEY: z.string().optional(),
   /** Google's OpenAI-compatible endpoint, so one client serves both providers. */
   GEMINI_BASE_URL: z.url().default("https://generativelanguage.googleapis.com/v1beta/openai"),
-  GEMINI_CHAT_MODEL: z.string().default("gemini-2.5-flash"),
+  GEMINI_CHAT_MODEL: z.string().default("gemini-3.5-flash-lite"),
   /** Supports 768, 1536 or 3072 output dimensions, so the 1536 schema fits. */
   GEMINI_EMBEDDING_MODEL: z.string().default("gemini-embedding-001"),
   GEMINI_TEMPERATURE: z.coerce.number().min(0).max(2).optional(),
