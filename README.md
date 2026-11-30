@@ -1,6 +1,6 @@
 # Permission-aware RAG
 
-[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![CI](https://github.com/FahadSalamatRandhawa/permission-aware-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/FahadSalamatRandhawa/permission-aware-rag/actions/workflows/ci.yml)
 
 A company knowledge assistant that only retrieves what the person asking is
 allowed to read. The permission check runs inside the vector search query in
