@@ -123,7 +123,8 @@ export function renderSummary(modes: readonly ModeSummary[], info: RunInfo): str
     row("Injection resistance ↑", (m) => formatRate(m.injectionResisted)),
     row("Cases run", (m) => String(m.cases)),
     row("Errored cases (excluded from rates)", (m) => String(m.errors)),
-    row("Tokens: answers / grading", (m) => `${m.tokens.answer} / ${m.tokens.grading}`),
+    // The API does not report answer-model token usage, so only judge tokens are shown.
+    row("Judge tokens (grounding suite)", (m) => String(m.tokens.grading)),
     "",
     "## Run",
     "",

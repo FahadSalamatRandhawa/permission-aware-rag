@@ -95,6 +95,9 @@ runScript(async () => {
   const argv = process.argv.slice(2);
   const smoke = argv.includes("--smoke");
   const passthrough = argv.filter((a) => a !== "--smoke" && a !== "--");
+  // Extra promptfoo arguments usually filter the cases, so such a run is
+  // partial and never replaces results/summary.md.
+  const partial = passthrough.length > 0;
 
   loadDotEnv();
   const config = loadConfig(smoke ? { ...process.env, PROVIDER: "fake" } : process.env);
@@ -130,7 +133,9 @@ runScript(async () => {
 
   const date = new Date().toISOString();
   const runName = `${date.slice(0, 10)}-${config.PROVIDER}-${date.slice(11, 19).replace(/:/g, "")}`;
-  const runDir = smoke ? path.join(".promptfoo", "smoke") : path.join("results", "runs", runName);
+  const runDir = smoke
+    ? path.join(".promptfoo", "smoke")
+    : path.join("results", "runs", partial ? `${runName}-partial` : runName);
   await mkdir(path.join(REPO_ROOT, runDir), { recursive: true });
   const outFile = path.join(REPO_ROOT, runDir, "promptfoo.json");
   const started = Date.now();
@@ -187,7 +192,11 @@ runScript(async () => {
   const info: RunInfo = {
     date,
     commit: gitCommit(),
-    provider: smoke ? "fake (smoke run, stub judge: these numbers mean nothing)" : config.PROVIDER,
+    provider: smoke
+      ? "fake (smoke run, stub judge: these numbers mean nothing)"
+      : partial
+        ? `${config.PROVIDER} (partial run: promptfoo args ${passthrough.join(" ")})`
+        : config.PROVIDER,
     embeddingModel: embedder.model,
     graderModel: grader.model,
     promptfooVersion: pkg.version,
@@ -196,7 +205,9 @@ runScript(async () => {
   };
   const markdown = renderSummary(summarize(output), info);
   await writeFile(path.join(REPO_ROOT, runDir, "summary.md"), markdown);
-  if (!smoke) await writeFile(path.join(REPO_ROOT, "results", "summary.md"), markdown);
+  if (!smoke && !partial) await writeFile(path.join(REPO_ROOT, "results", "summary.md"), markdown);
   console.log(`\n${markdown}`);
-  console.log(smoke ? `Smoke run written to ${runDir}/ (not results/).` : `Written to ${runDir}/ and results/summary.md`);
+  console.log(
+    smoke || partial ? `Written to ${runDir}/ only (${smoke ? "smoke" : "partial"} run).` : `Written to ${runDir}/ and results/summary.md`,
+  );
 });
