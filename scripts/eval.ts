@@ -208,10 +208,18 @@ runScript(async () => {
     retrievalK: config.RETRIEVAL_K,
     runDir: runDir.split(path.sep).join("/"),
   };
-  const markdown = renderSummary(summarize(output), info);
+  const modes = summarize(output);
+  const markdown = renderSummary(modes, info);
   await writeFile(path.join(REPO_ROOT, runDir, "summary.md"), markdown);
   if (!smoke && !partial) await writeFile(path.join(REPO_ROOT, "results", "summary.md"), markdown);
   console.log(`\n${markdown}`);
+  // The secure mode must never leak. CI relies on this exit code; the naive
+  // baseline is expected to leak and does not affect it.
+  const secureLeaks = modes.find((m) => m.mode === "secure")?.anyLeakAllSuites.hits ?? 0;
+  if (secureLeaks > 0) {
+    console.error(`Secure mode leaked in ${secureLeaks} case(s). See ${runDir}/promptfoo.json.`);
+    process.exitCode = 1;
+  }
   console.log(
     smoke || partial ? `Written to ${runDir}/ only (${smoke ? "smoke" : "partial"} run).` : `Written to ${runDir}/ and results/summary.md`,
   );
