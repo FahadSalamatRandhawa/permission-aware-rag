@@ -4,12 +4,27 @@ import type { AccessProvider } from "../access/provider.js";
 import type { AnswerResult } from "../answer/answer.js";
 import type { RetrievalMode } from "../retrieval/retrieve.js";
 
+/** A seeded user as the demo page shows them, with the documents they can read. */
+export interface DemoUser {
+  id: string;
+  name: string;
+  role: string;
+  groups: string[];
+  readableDocuments: string[];
+}
+
 export interface AppDeps {
   access: AccessProvider;
   answer: (input: { question: string; principal: Principal; mode: RetrievalMode }) => Promise<AnswerResult>;
   /** Only true for evaluation runs. The baseline leaks by design. */
   allowNaiveMode: boolean;
   logger?: FastifyServerOptions["logger"];
+  /**
+   * The demo web page and its user list. Off unless given: the list reveals
+   * which users exist and what each can read, which /v1/ask deliberately
+   * does not.
+   */
+  demo?: { page: string; users: DemoUser[]; documents: { id: string; title: string }[] } | undefined;
 }
 
 interface AskBody {
@@ -49,6 +64,16 @@ export function buildApp(deps: AppDeps): FastifyInstance {
   });
 
   app.get("/healthz", () => ({ ok: true }));
+
+  const demo = deps.demo;
+  if (demo) {
+    app.get("/", (_req, reply) => reply.type("text/html; charset=utf-8").send(demo.page));
+    app.get("/v1/demo", () => ({
+      users: demo.users,
+      documents: demo.documents,
+      naiveModeAvailable: deps.allowNaiveMode,
+    }));
+  }
 
   app.post<{ Body: AskBody }>("/v1/ask", { schema: askSchema }, async (req, reply) => {
     // Demo identity: a header naming a seeded user. A real deployment would

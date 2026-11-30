@@ -102,3 +102,25 @@ describe("GET /healthz", () => {
     expect((await app.inject({ method: "GET", url: "/healthz" })).json()).toEqual({ ok: true });
   });
 });
+
+describe("demo page", () => {
+  const users = [
+    { id: "maya.okafor", name: "Maya", role: "associate", groups: ["all-staff"], readableDocuments: ["pub-001"] },
+  ];
+
+  it("is off unless configured, so the API does not list users", async () => {
+    make();
+    expect((await app.inject({ method: "GET", url: "/" })).statusCode).toBe(404);
+    expect((await app.inject({ method: "GET", url: "/v1/demo" })).statusCode).toBe(404);
+  });
+
+  it("serves the page and the user list when configured", async () => {
+    make({ demo: { page: "<!doctype html><title>demo</title>", users, documents: [{ id: "pub-001", title: "Overview" }] }, allowNaiveMode: true });
+    const page = await app.inject({ method: "GET", url: "/" });
+    expect(page.statusCode).toBe(200);
+    expect(page.headers["content-type"]).toContain("text/html");
+    expect(page.body).toContain("<title>demo</title>");
+    const demo = await app.inject({ method: "GET", url: "/v1/demo" });
+    expect(demo.json()).toEqual({ users, documents: [{ id: "pub-001", title: "Overview" }], naiveModeAvailable: true });
+  });
+});

@@ -29,6 +29,11 @@ const EnvSchema = z.object({
   EVAL_CONCURRENCY: z.coerce.number().int().min(1).max(20).default(2),
   /** The unfiltered baseline. Off unless explicitly enabled for evaluation runs. */
   ALLOW_NAIVE_MODE: flag,
+  /**
+   * The demo page at / and its user list (GET /v1/demo). On by default for
+   * local use; it reveals which users exist and what each can read.
+   */
+  DEMO_UI: z.enum(["true", "false"]).default("true").transform((v) => v === "true"),
 });
 
 export type Config = z.infer<typeof EnvSchema>;

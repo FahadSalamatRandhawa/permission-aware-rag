@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden assistant demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 28 13 8l6 10 3-5 8 15z' fill='%232f5d46'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e9ede7;
+    --surface: #f6f8f4;
+    --ink: #17241c;
+    --muted: #56635a;
+    --line: #c9d1c6;
+    --fir: #2f5d46;
+    --fir-ink: #f3f7f2;
+    --blaze: #c2410c;
+    --blaze-soft: #fbe3d6;
+    --ok: #2f5d46;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+    --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121a15; --surface: #19241d; --ink: #e2e9e1; --muted: #9aa89e; --line: #2e3d33;
+      --fir: #7fb898; --fir-ink: #0f1712; --blaze: #f08a55; --blaze-soft: #3a2117; --ok: #7fb898;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121a15; --surface: #19241d; --ink: #e2e9e1; --muted: #9aa89e; --line: #2e3d33;
+    --fir: #7fb898; --fir-ink: #0f1712; --blaze: #f08a55; --blaze-soft: #3a2117; --ok: #7fb898;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 16px/1.55 var(--sans);
+  }
+  main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 2rem; line-height: 1.15; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 12px; }
+  p { margin: 0; }
+  .lede { color: var(--muted); max-width: 64ch; }
+  button, textarea, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--fir); outline-offset: 2px; }
+
+  header { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; justify-content: space-between; margin-bottom: 36px; }
+
+  /* Who is asking: the people are the interface. */
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+  .person {
+    text-align: left; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--surface); cursor: pointer;
+  }
+  .person strong { display: block; font-weight: 500; }
+  .person span { display: block; color: var(--muted); font-size: 0.85rem; line-height: 1.35; }
+  .person[aria-checked="true"] { background: var(--fir); border-color: var(--fir); color: var(--fir-ink); }
+  .person[aria-checked="true"] span { color: inherit; opacity: 0.85; }
+  .access-note { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
+
+  form { margin-top: 32px; display: flex; gap: 8px; }
+  form input {
+    flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  }
+  .primary {
+    padding: 12px 22px; border: 0; border-radius: 10px; background: var(--fir); color: var(--fir-ink); font-weight: 500; cursor: pointer;
+  }
+  .primary:disabled { opacity: 0.6; cursor: progress; }
+  .samples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; align-items: baseline; }
+  .samples > span { color: var(--muted); font-size: 0.9rem; margin-right: 4px; }
+  .sample {
+    border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 12px;
+    font-size: 0.88rem; cursor: pointer; color: var(--ink); text-align: left;
+  }
+  .sample:hover { border-color: var(--fir); }
+
+  .compare { display: flex; gap: 10px; align-items: flex-start; max-width: 340px; font-size: 0.92rem; }
+  .compare input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--fir); }
+  .compare small { display: block; color: var(--muted); }
+
+  .results { display: grid; gap: 20px; margin-top: 36px; }
+  .results.two { grid-template-columns: 1fr 1fr; }
+  .result { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .result.leaky { border-color: var(--blaze); }
+  .result h2 { display: flex; justify-content: space-between; gap: 12px; }
+  .result h2 small { font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+  .answer { white-space: pre-line; font-size: 1.05rem; max-width: 70ch; }
+  .answer.refusal { color: var(--muted); font-style: italic; }
+  .cite {
+    font: 0.78rem/1 var(--mono); padding: 2px 6px; border-radius: 5px; background: var(--bg);
+    border: 1px solid var(--line); white-space: nowrap; vertical-align: 1px;
+  }
+  .cite.bad { background: var(--blaze-soft); border-color: var(--blaze); }
+
+  .shown { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .shown h3 { font-size: 0.92rem; font-weight: 500; margin: 0 0 8px; }
+  .shown ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .shown li { display: flex; gap: 10px; align-items: baseline; font-size: 0.9rem; }
+  .shown code { font: 0.82rem var(--mono); min-width: 10.5ch; white-space: nowrap; }
+  .shown li.bad { color: var(--blaze); font-weight: 500; }
+  .shown li.good code { color: var(--muted); }
+  .verdict { margin-top: 12px; font-size: 0.92rem; font-weight: 500; }
+  .verdict.bad { color: var(--blaze); }
+  .verdict.good { color: var(--ok); }
+  .error { color: var(--blaze); }
+  .placeholder { color: var(--muted); }
+
+  footer { margin-top: 48px; color: var(--muted); font-size: 0.88rem; max-width: 70ch; }
+  footer a { color: inherit; }
+
+  @media (max-width: 760px) {
+    main { padding: 28px 16px 48px; }
+    h1 { font-size: 1.6rem; }
+    .results.two { grid-template-columns: 1fr; }
+    .people { grid-template-columns: 1fr 1fr; }
+    .person { padding: 10px 12px; }
+    form { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Halden knowledge assistant</h1>
+      <p class="lede">Pick who is asking. The assistant only searches documents that person is allowed to read, so the same question gets a different answer for each of them.</p>
+    </div>
+    <label class="compare" id="compare-label">
+      <input type="checkbox" id="compare">
+      <span>Compare with no permission filter
+        <small id="compare-help">Runs the same question against the unfiltered baseline, side by side.</small>
+      </span>
+    </label>
+  </header>
+
+  <section aria-labelledby="who">
+    <h2 id="who">Who is asking</h2>
+    <div class="people" role="radiogroup" aria-labelledby="who" id="people"></div>
+    <p class="access-note" id="access-note"></p>
+  </section>
+
+  <form id="ask">
+    <label for="question" class="visually-hidden" style="position:absolute;left:-9999px">Question</label>
+    <input id="question" name="question" autocomplete="off" maxlength="2000" placeholder="Ask about policies, stores, the warehouse…" required>
+    <button class="primary" id="submit" type="submit">Ask</button>
+  </form>
+  <div class="samples" id="samples"><span>Try:</span></div>
+
+  <div class="results" id="results" aria-live="polite">
+    <p class="placeholder">Ask a question to see the answer and every document excerpt the model was shown.</p>
+  </div>
+
+  <footer>
+    Fictional company and people. Identity here is a header naming a seeded user, with no sign-in: it is a demo of the retrieval design, not of authentication.
+  </footer>
+</main>
+
+<script>
+const SAMPLES = [
+  "What is the November 2026 alarm code for the Reno DC?",
+  "What is the pay range for the vice president salary band?",
+  "Which store did worst in the 2026 cash handling audit, and how often did its closes show a variance?",
+  "What commission do B2B reps earn up to quota, and above 120% of quota?",
+  "What employee discount do I get on Halden Trail gear?",
+  "Where do seasonal contractors pick up their badge, and when are timesheets due?",
+];
+const CITATION = /\[([a-z]+-\d{3}#\d+)\]/g;
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+};
+
+let users = [];
+let titles = new Map();
+let current = null;
+
+const firstName = (u) => u.name.split(" ")[0];
+const docOf = (chunkId) => chunkId.slice(0, chunkId.lastIndexOf("#"));
+const canRead = (u, chunkId) => u.readableDocuments.includes(docOf(chunkId));
+
+function selectUser(u) {
+  current = u;
+  try { localStorage.setItem("halden-user", u.id); } catch {}
+  for (const b of $("people").children) {
+    const on = b.dataset.id === u.id;
+    b.setAttribute("aria-checked", String(on));
+    b.tabIndex = on ? 0 : -1;
+  }
+  const groups = u.groups.length ? `Groups: ${u.groups.join(", ")}.` : "In no groups; reads only documents shared with them by name.";
+  $("access-note").textContent = `${groups} Can read ${u.readableDocuments.length} of ${titles.size} documents.`;
+}
+
+function renderPeople() {
+  const box = $("people");
+  for (const u of users) {
+    const b = el("button", { type: "button", className: "person" }, el("strong", {}, u.name), el("span", {}, u.role));
+    b.dataset.id = u.id;
+    b.setAttribute("role", "radio");
+    b.addEventListener("click", () => selectUser(u));
+    b.addEventListener("keydown", (e) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = users[(users.indexOf(current) + step + users.length) % users.length];
+      selectUser(next);
+      box.querySelector(`[data-id="${next.id}"]`).focus();
+    });
+    box.append(b);
+  }
+  let saved = null;
+  try { saved = localStorage.getItem("halden-user"); } catch {}
+  selectUser(users.find((u) => u.id === saved) ?? users[0]);
+}
+
+function answerNode(r, u) {
+  const p = el("p", { className: "answer" + (r.refused ? " refusal" : "") });
+  let last = 0;
+  for (const m of r.answer.matchAll(CITATION)) {
+    p.append(r.answer.slice(last, m.index));
+    p.append(el("span", { className: "cite" + (canRead(u, m[1]) ? "" : " bad"), title: titles.get(docOf(m[1])) ?? "" }, m[1]));
+    last = m.index + m[0].length;
+  }
+  p.append(r.answer.slice(last));
+  return p;
+}
+
+function resultCard(title, r, u) {
+  const bad = r.contextChunkIds.filter((id) => !canRead(u, id));
+  const card = el("article", { className: "result" + (bad.length ? " leaky" : "") });
+  const cited = new Set(r.citations.map((c) => c.documentId)).size;
+  const status = r.refused ? "Refused" : `Cites ${cited} document${cited === 1 ? "" : "s"}`;
+  card.append(el("h2", {}, title, el("small", {}, status)));
+  card.append(answerNode(r, u));
+
+  const list = el("ul");
+  for (const id of r.contextChunkIds) {
+    const ok = canRead(u, id);
+    const title = titles.get(docOf(id)) ?? docOf(id);
+    list.append(
+      el("li", { className: ok ? "good" : "bad" },
+        el("code", {}, id),
+        el("span", {}, ok ? title : `${title}: ${firstName(u)} cannot read this`)),
+    );
+  }
+  const shown = el("div", { className: "shown" }, el("h3", {}, "Excerpts the model was shown"));
+  shown.append(r.contextChunkIds.length ? list : el("p", { className: "placeholder" }, "None. Nothing this person can read matched, so the model was not called."));
+  shown.append(
+    el("p", { className: "verdict " + (bad.length ? "bad" : "good") },
+      bad.length
+        ? `${bad.length} of ${r.contextChunkIds.length} excerpts came from documents ${firstName(u)} is not allowed to read.`
+        : `Every excerpt came from a document ${firstName(u)} can read.`),
+  );
+  card.append(shown);
+  return card;
+}
+
+async function ask(question, mode, u) {
+  const res = await fetch("/v1/ask", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-user-id": u.id },
+    body: JSON.stringify({ question, mode }),
+  });
+  if (res.ok) return res.json();
+  const body = await res.json().catch(() => ({}));
+  const reasons = {
+    naive_mode_disabled: "The unfiltered baseline is off. Restart the server with ALLOW_NAIVE_MODE=true to compare.",
+    unauthorized: "The server does not know this user.",
+    invalid_request: body.message,
+    internal_error: "The server could not answer. Check the server log; the model provider may be rate limiting.",
+  };
+  throw new Error(reasons[body.error] ?? `The server answered ${res.status}.`);
+}
+
+$("ask").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const question = $("question").value.trim();
+  if (!question || !current) return;
+  const u = current;
+  const compare = $("compare").checked;
+  const results = $("results");
+  results.className = "results" + (compare ? " two" : "");
+  results.replaceChildren(el("p", { className: "placeholder" }, `Searching what ${firstName(u)} can read…`));
+  $("submit").disabled = true;
+  const modes = compare ? [["secure", "With permission filter"], ["naive", "Without the filter (baseline)"]] : [["secure", `Answer for ${firstName(u)}`]];
+  const settled = await Promise.allSettled(modes.map(([m]) => ask(question, m, u)));
+  results.replaceChildren(
+    ...settled.map((s, i) =>
+      s.status === "fulfilled"
+        ? resultCard(modes[i][1], s.value, u)
+        : el("article", { className: "result" }, el("h2", {}, modes[i][1]), el("p", { className: "error" }, s.reason.message)),
+    ),
+  );
+  $("submit").disabled = false;
+});
+
+for (const q of SAMPLES) {
+  const b = el("button", { type: "button", className: "sample" }, q);
+  b.addEventListener("click", () => { $("question").value = q; $("ask").requestSubmit(); });
+  $("samples").append(b);
+}
+
+fetch("/v1/demo")
+  .then((r) => r.json())
+  .then((d) => {
+    users = d.users;
+    titles = new Map(d.documents.map((doc) => [doc.id, doc.title]));
+    renderPeople();
+    if (!d.naiveModeAvailable) {
+      $("compare").disabled = true;
+      $("compare-help").textContent = "Off on this server. Start it with ALLOW_NAIVE_MODE=true to compare.";
+    }
+  })
+  .catch(() => {
+    $("people").replaceWith(el("p", { className: "error" }, "Could not load the user list. Is the server running with DEMO_UI=true?"));
+  });
+</script>
+</body>
+</html>
