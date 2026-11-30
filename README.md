@@ -30,6 +30,12 @@ different model, so the answerer does not grade itself), embeddings
 cases, 0 judge errors. Read [Limitations](#limitations) before drawing
 conclusions from the 100% rows.
 
+![The demo page: the same question asked as a warehouse associate, with the permission filter (refused, every excerpt readable) and without it (answers with the alarm code, 3 of 6 excerpts from documents she cannot read)](docs/demo.png)
+
+The demo page (`pnpm dev`, then http://localhost:3000). Pick who is asking;
+with the baseline enabled, the same question runs with and without the filter,
+and every excerpt the model saw is marked by whether that person may read it.
+
 ## How it works
 
 ```mermaid
@@ -161,7 +167,8 @@ cp .env.example .env          # set PROVIDER=gemini and GEMINI_API_KEY (free at 
 pnpm install
 docker compose up -d --wait   # Postgres 16 + pgvector on port 5433
 pnpm seed                     # migrate, chunk, embed and store the corpus
-pnpm dev                      # API on http://localhost:3000, then try the curl above
+pnpm dev                      # demo page and API on http://localhost:3000
+                              # add ALLOW_NAIVE_MODE=true to .env to enable the side-by-side comparison
 ```
 
 No API key? `PROVIDER=fake` runs everything offline with a deterministic
@@ -207,9 +214,15 @@ passes.
 - **Retrieved text is data.** Documents go inside delimited blocks whose tags
   are escaped in the content, and the system prompt says embedded instructions
   are never to be followed.
-- **Naive mode is opt-in.** It exists only as the evaluation baseline. The API
-  answers 403 to it unless `ALLOW_NAIVE_MODE=true` (off in `.env.example`); the
-  eval runner turns it on only for its own in-process server.
+- **Naive mode is opt-in.** It exists only as the baseline for the evaluation
+  and the demo comparison. The API answers 403 to it unless
+  `ALLOW_NAIVE_MODE=true` (off in `.env.example`, and the server logs a warning
+  when it is on); the eval runner turns it on only for its own in-process
+  server.
+- **The demo page is one HTML file.** No build step or front-end framework;
+  [`web/index.html`](web/index.html) calls the same `/v1/ask` endpoint as
+  everything else. The readable/unreadable marks come from the seed directory
+  on the server, so they use the same access rule as the filter.
 - **No framework.** The pipeline is a few hundred lines of TypeScript over
   `pg`, `fastify`, `zod` and `yaml`, so each step is easy to read and test. Model
   calls go through a small provider interface (OpenAI, Gemini through its
@@ -239,6 +252,8 @@ passes.
 - **Exact-match refusal is strict.** An answer that declines in other words
   counts as a failed refusal.
 - **Demo identity.** `x-user-id` names a seeded user, with no authentication.
+  The demo page lists every user and what each can read (`DEMO_UI`, on by
+  default for local use; turn it off anywhere else).
 
 ## What I would do next
 
