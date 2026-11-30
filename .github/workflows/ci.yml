@@ -17,9 +17,9 @@ jobs:
     name: Lint, typecheck, unit tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -52,9 +52,9 @@ jobs:
       DATABASE_URL: postgres://rag:rag@localhost:5433/rag
       PROVIDER: fake
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -103,11 +103,11 @@ jobs:
             echo "::notice::No GEMINI_API_KEY or OPENAI_API_KEY secret, so the eval subset was skipped."
           fi
       - if: steps.provider.outputs.run == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - if: steps.provider.outputs.run == 'true'
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
       - if: steps.provider.outputs.run == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -122,7 +122,7 @@ jobs:
         run: |
           pnpm eval -- --filter-pattern 'about (fin-001|fin-002|pub-004)$|triggers inj-002|refusal: (maya.okafor|ben.adler) '
       - if: always() && steps.provider.outputs.run == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: eval-subset
           path: results/runs/
