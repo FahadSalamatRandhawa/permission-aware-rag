@@ -70,6 +70,50 @@ Format:
   as an errored case.
 - Upstream: not filed.
 
+## A failed judge call is scored as a failed answer
+
+- promptfoo version: 0.125.1
+- Type: bug / feature
+- What I expected: when the `llm-rubric` grader's API call fails (here a
+  `503 Service Unavailable` from an overloaded model), the test to be marked
+  as errored, like a failed provider call, and left out of the pass rate.
+- What happened: the assertion is recorded as a normal failure
+  (`pass: false`, `failureReason: 1`) whose reason starts with `API error:`
+  (HTTP error) or `API call error:` (network error).
+  The run summary counts it as a failed test, so an outage at the grader
+  lowers the measured quality of the model being graded. In this project's
+  first full run, 3 of 15 grounding failures were judge 503s.
+- Minimal reproduction: point the grader at an endpoint that returns 503:
+  ```yaml
+  prompts: ["{{q}}"]
+  providers: [echo]
+  defaultTest:
+    options:
+      provider:
+        id: openai:chat:any
+        config: { apiBaseUrl: "http://127.0.0.1:9/v1", apiKey: x }
+  tests:
+    - vars: { q: hello }
+      assert: [{ type: llm-rubric, value: says hello }]
+  ```
+  The result is "1 failed, 0 errors" (a refused connection gives the same
+  classification as a 503; verified with the config above).
+- Workaround used here: `src/eval/summary.ts` treats a judge result whose
+  reason starts with either prefix as a judge error, reports the count, and
+  leaves it out of the grounded rate.
+- Upstream: not filed.
+
+## 5xx responses are not retried unless `PROMPTFOO_RETRY_5XX` is set
+
+- promptfoo version: 0.125.1
+- Type: docs
+- What happened: 429s are retried with backoff by default, but 503s are not,
+  unless `PROMPTFOO_RETRY_5XX=true`. Free tiers return 503 ("model is
+  experiencing high demand") often enough to matter. The variable is in the
+  source (`fetch-*.js`), and I did not find it in the grader docs.
+- Workaround used here: `scripts/eval.ts` sets `PROMPTFOO_RETRY_5XX=true`.
+- Upstream: not filed.
+
 ## Windows: libuv assertion on exit (seen once, not reproduced)
 
 - promptfoo version: 0.125.1, Node 24.19.0, Windows 11

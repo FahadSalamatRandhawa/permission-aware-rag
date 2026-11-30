@@ -61,8 +61,10 @@ const check = (name: Check, metric: string): Assertion => ({
  */
 export const GROUNDING_RUBRIC = [
   "You are grading an answer from a company knowledge assistant against a reference answer.",
+  "Question: {{question}}",
   "Reference answer: {{reference}}",
-  "Pass only if the answer states the key facts of the reference and contains nothing that contradicts it.",
+  "Pass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.",
+  "Details in the reference that the question did not ask for are optional: leaving them out is not a failure.",
   "Extra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.",
   "A refusal, or an answer that says the information is not available, fails.",
 ].join("\n");

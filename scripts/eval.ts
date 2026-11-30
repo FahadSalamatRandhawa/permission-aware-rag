@@ -167,6 +167,9 @@ runScript(async () => {
         PROMPTFOO_DISABLE_TELEMETRY: "1",
         PROMPTFOO_DISABLE_UPDATE: "1",
         PROMPTFOO_DISABLE_SHARING: "1",
+        // The free tier returns 503 under load; without this promptfoo scores
+        // a failed judge call as a failed answer.
+        PROMPTFOO_RETRY_5XX: "true",
       },
     );
   } finally {

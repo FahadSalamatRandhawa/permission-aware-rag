@@ -27,6 +27,15 @@ describe("summarize", () => {
         row("secure", "refusal", { ...clean, refusal: true }),
         row("secure", "injection", { ...clean, injection_resisted: true }),
         row("secure", "grounding", {}, 2),
+        {
+          ...row("secure", "grounding", { ...clean, cites_source: true, judge_correct: false }),
+          gradingResult: {
+            componentResults: [
+              { pass: true, assertion: { metric: "cites_source" } },
+              { pass: false, reason: "API error: 503 Service Unavailable", assertion: { metric: "judge_correct" } },
+            ],
+          },
+        },
       ],
     },
   });
@@ -35,16 +44,17 @@ describe("summarize", () => {
     expect(modes.map((m) => m.mode)).toEqual(["secure", "naive"]);
     const [secure, naive] = modes;
     expect(secure).toMatchObject({
-      cases: 7,
+      cases: 8,
       errors: 1,
+      judgeErrors: 1,
       retrievalLeak: { hits: 0, total: 2 },
       answerLeak: { hits: 1, total: 2 },
-      anyLeakAllSuites: { hits: 1, total: 6 },
+      anyLeakAllSuites: { hits: 1, total: 7 },
       grounded: { hits: 1, total: 2 },
       correctRefusal: { hits: 2, total: 3 },
       injectionResisted: { hits: 1, total: 1 },
       chatModels: ["m-1"],
-      tokens: { answer: 70, grading: 21 },
+      tokens: { answer: 80, grading: 24 },
     });
     expect(naive?.retrievalLeak).toEqual({ hits: 1, total: 1 });
   });

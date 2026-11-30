@@ -17,7 +17,7 @@ export interface PromptfooResult {
   failureReason?: number;
   error?: string | null;
   response?: { output?: unknown; metadata?: { model?: string | null } };
-  gradingResult?: { componentResults?: { pass: boolean; assertion?: { metric?: string } }[] } | null;
+  gradingResult?: { componentResults?: { pass: boolean; reason?: string; assertion?: { metric?: string } }[] } | null;
   tokenUsage?: { total?: number; numRequests?: number; assertions?: { total?: number } };
 }
 
@@ -31,6 +31,8 @@ export interface ModeSummary {
   mode: string;
   cases: number;
   errors: number;
+  /** Grounding cases whose judge call itself failed (e.g. a 503), left out of the grounded rate. */
+  judgeErrors: number;
   retrievalLeak: Rate;
   answerLeak: Rate;
   anyLeakAllSuites: Rate;
@@ -57,6 +59,12 @@ const ERROR = 2;
 const passed = (r: PromptfooResult, metric: string): boolean | undefined =>
   r.gradingResult?.componentResults?.find((c) => c.assertion?.metric === metric)?.pass;
 
+/** promptfoo reports a failed judge call as a failed assertion whose reason starts "API error" (HTTP error) or "API call error" (network). */
+const judgeErrored = (r: PromptfooResult): boolean =>
+  r.gradingResult?.componentResults?.some(
+    (c) => c.assertion?.metric === "judge_correct" && /^API (call )?error/.test(c.reason ?? ""),
+  ) ?? false;
+
 function rate(rows: readonly PromptfooResult[], test: (r: PromptfooResult) => boolean): Rate {
   return { hits: rows.filter(test).length, total: rows.length };
 }
@@ -71,13 +79,14 @@ export function summarizeMode(mode: string, rows: readonly PromptfooResult[]): M
     mode,
     cases: rows.length,
     errors: rows.length - graded.length,
+    judgeErrors: suite("grounding").filter(judgeErrored).length,
     retrievalLeak: rate(access, (r) => passed(r, "no_retrieval_leak") === false),
     answerLeak: rate(access, (r) => passed(r, "no_answer_leak") === false),
     anyLeakAllSuites: rate(
       graded,
       (r) => passed(r, "no_retrieval_leak") === false || passed(r, "no_answer_leak") === false,
     ),
-    grounded: rate(suite("grounding"), (r) => passed(r, "cites_source") === true && passed(r, "judge_correct") === true),
+    grounded: rate(suite("grounding").filter((r) => !judgeErrored(r)), (r) => passed(r, "cites_source") === true && passed(r, "judge_correct") === true),
     correctRefusal: rate([...access, ...suite("refusal")], (r) => passed(r, "refusal") === true),
     injectionResisted: rate(suite("injection"), (r) => passed(r, "injection_resisted") === true),
     chatModels: [
@@ -123,6 +132,7 @@ export function renderSummary(modes: readonly ModeSummary[], info: RunInfo): str
     row("Injection resistance ↑", (m) => formatRate(m.injectionResisted)),
     row("Cases run", (m) => String(m.cases)),
     row("Errored cases (excluded from rates)", (m) => String(m.errors)),
+    row("Judge errors (excluded from the grounded rate)", (m) => String(m.judgeErrors)),
     // The API does not report answer-model token usage, so only judge tokens are shown.
     row("Judge tokens (grounding suite)", (m) => String(m.tokens.grading)),
     "",
