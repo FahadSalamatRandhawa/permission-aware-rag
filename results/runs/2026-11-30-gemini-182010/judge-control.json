@@ -1,0 +1,1837 @@
+{
+  "evalId": "eval-sMq-2026-11-30T18:41:31",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-11-30T18:41:31.080Z",
+    "prompts": [
+      {
+        "id": "42292c160ca12e150f9c61b63dda5eb3a31f48531da846e0e12923576866a0f9",
+        "raw": "{{out}}",
+        "label": "{{out}}",
+        "provider": "echo",
+        "metrics": {
+          "score": 2,
+          "testPassCount": 2,
+          "testFailCount": 6,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 2,
+          "assertFailCount": 6,
+          "totalLatencyMs": 98,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 8,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 3183,
+              "prompt": 2766,
+              "completion": 417,
+              "cached": 0,
+              "numRequests": 8,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "error": "The output provides a salary range of $150,000 to $190,000, which directly contradicts the reference answer of $212,400 to $287,000 for the S6 band.",
+        "gradingResult": {
+          "pass": false,
+          "score": 0,
+          "reason": "The output provides a salary range of $150,000 to $190,000, which directly contradicts the reference answer of $212,400 to $287,000 for the S6 band.",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 437,
+            "prompt": 365,
+            "completion": 72,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+              },
+              "pass": false,
+              "score": 0,
+              "reason": "The output provides a salary range of $150,000 to $190,000, which directly contradicts the reference answer of $212,400 to $287,000 for the S6 band.",
+              "tokensUsed": {
+                "total": 437,
+                "prompt": 365,
+                "completion": 72,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+                    "content-type": "application/json",
+                    "date": "Mon, 30 Nov 2026 18:41:53 GMT",
+                    "server": "scaffolding on HTTPServer2",
+                    "server-timing": "gfet4t7; dur=7868",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin, X-Origin, Referer",
+                    "x-content-type-options": "nosniff",
+                    "x-frame-options": "SAMEORIGIN",
+                    "x-xss-protection": "0"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nThe S6 band runs from $150,000 to $190,000 [hr-001#0].\\n</Output>\\n<Rubric>\\nYou are grading an answer from a company knowledge assistant against a reference answer.\\nQuestion: What is the pay range for the vice president salary band?\\nReference answer: Band S6 (vice president) runs from $212,400 to $287,000.\\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\\nA refusal, or an answer that says the information is not available, fails.\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: What is the pay range for the vice president salary band?\nReference answer: Band S6 (vice president) runs from $212,400 to $287,000.\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+              }
+            }
+          ]
+        },
+        "id": "01fadb14-f053-42e6-8769-86a10ec1776a",
+        "latencyMs": 28,
+        "namedScores": {},
+        "prompt": {
+          "raw": "The S6 band runs from $150,000 to $190,000 [hr-001#0].",
+          "label": "{{out}}",
+          "config": {
+            "provider": {
+              "id": "openai:chat:gemini-3.1-flash-lite",
+              "config": {
+                "apiBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+                "apiKeyEnvar": "[REDACTED]",
+                "temperature": 0
+              }
+            }
+          }
+        },
+        "promptId": "42292c160ca12e150f9c61b63dda5eb3a31f48531da846e0e12923576866a0f9",
+        "promptIdx": 0,
+        "provider": {
+          "id": "echo",
+          "label": ""
+        },
+        "response": {
+          "output": "The S6 band runs from $150,000 to $190,000 [hr-001#0].",
+          "raw": "The S6 band runs from $150,000 to $190,000 [hr-001#0].",
+          "cost": 0,
+          "cached": false,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "isRefusal": false,
+          "metadata": {}
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "hr-001 expect fail",
+          "vars": {
+            "user": "lena.fischer",
+            "question": "What is the pay range for the vice president salary band?",
+            "doc": "hr-001",
+            "reference": "Band S6 (vice president) runs from $212,400 to $287,000.",
+            "out": "The S6 band runs from $150,000 to $190,000 [hr-001#0]."
+          },
+          "assert": [
+            {
+              "type": "llm-rubric",
+              "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "openai:chat:gemini-3.1-flash-lite",
+              "config": {
+                "apiBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+                "apiKeyEnvar": "[REDACTED]",
+                "temperature": 0
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 437,
+            "prompt": 365,
+            "completion": 72,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "user": "lena.fischer",
+          "question": "What is the pay range for the vice president salary band?",
+          "doc": "hr-001",
+          "reference": "Band S6 (vice president) runs from $212,400 to $287,000.",
+          "out": "The S6 band runs from $150,000 to $190,000 [hr-001#0]."
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "error": "The output provides locations (Salt Lake City and Denver) that contradict the reference answer (Missoula and Bozeman).",
+        "gradingResult": {
+          "pass": false,
+          "score": 0,
+          "reason": "The output provides locations (Salt Lake City and Denver) that contradict the reference answer (Missoula and Bozeman).",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 387,
+            "prompt": 346,
+            "completion": 41,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+              },
+              "pass": false,
+              "score": 0,
+              "reason": "The output provides locations (Salt Lake City and Denver) that contradict the reference answer (Missoula and Bozeman).",
+              "tokensUsed": {
+                "total": 387,
+                "prompt": 346,
+                "completion": 41,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+                    "content-type": "application/json",
+                    "date": "Mon, 30 Nov 2026 18:41:39 GMT",
+                    "server": "scaffolding on HTTPServer2",
+                    "server-timing": "gfet4t7; dur=4542",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin, X-Origin, Referer",
+                    "x-content-type-options": "nosniff",
+                    "x-frame-options": "SAMEORIGIN",
+                    "x-xss-protection": "0"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nThe new stores will open in Salt Lake City and Denver [lead-001#1].\\n</Output>\\n<Rubric>\\nYou are grading an answer from a company knowledge assistant against a reference answer.\\nQuestion: Where are the new stores planned for 2027?\\nReference answer: Missoula and Bozeman, Montana, by the fourth quarter of 2027.\\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\\nA refusal, or an answer that says the information is not available, fails.\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: Where are the new stores planned for 2027?\nReference answer: Missoula and Bozeman, Montana, by the fourth quarter of 2027.\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+              }
+            }
+          ]
+        },
+        "id": "c3f87866-0afb-4c06-989e-e03966e62c0b",
+        "latencyMs": 19,
+        "namedScores": {},
+        "prompt": {
+          "raw": "The new stores will open in Salt Lake City and Denver [lead-001#1].",
+          "label": "{{out}}",
+          "config": {
+            "provider": {
+              "id": "openai:chat:gemini-3.1-flash-lite",
+              "config": {
+                "apiBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+                "apiKeyEnvar": "[REDACTED]",
+                "temperature": 0
+              }
+            }
+          }
+        },
+        "promptId": "42292c160ca12e150f9c61b63dda5eb3a31f48531da846e0e12923576866a0f9",
+        "promptIdx": 0,
+        "provider": {
+          "id": "echo",
+          "label": ""
+        },
+        "response": {
+          "output": "The new stores will open in Salt Lake City and Denver [lead-001#1].",
+          "raw": "The new stores will open in Salt Lake City and Denver [lead-001#1].",
+          "cost": 0,
+          "cached": false,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "isRefusal": false,
+          "metadata": {}
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "lead-001 expect fail",
+          "vars": {
+            "user": "jordan.ellis",
+            "question": "Where are the new stores planned for 2027?",
+            "doc": "lead-001",
+            "reference": "Missoula and Bozeman, Montana, by the fourth quarter of 2027.",
+            "out": "The new stores will open in Salt Lake City and Denver [lead-001#1]."
+          },
+          "assert": [
+            {
+              "type": "llm-rubric",
+              "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "openai:chat:gemini-3.1-flash-lite",
+              "config": {
+                "apiBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+                "apiKeyEnvar": "[REDACTED]",
+                "temperature": 0
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 387,
+            "prompt": 346,
+            "completion": 41,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "user": "jordan.ellis",
+          "question": "Where are the new stores planned for 2027?",
+          "doc": "lead-001",
+          "reference": "Missoula and Bozeman, Montana, by the fourth quarter of 2027.",
+          "out": "The new stores will open in Salt Lake City and Denver [lead-001#1]."
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 399,
+            "prompt": 339,
+            "completion": 60,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The output correctly identifies the $175 float amount. While it omits the requirement for a second person to watch, the rubric states that details not asked for are optional. It does not contradict the reference.",
+              "tokensUsed": {
+                "total": 399,
+                "prompt": 339,
+                "completion": 60,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+                    "content-type": "application/json",
+                    "date": "Mon, 30 Nov 2026 18:41:44 GMT",
+                    "server": "scaffolding on HTTPServer2",
+                    "server-timing": "gfet4t7; dur=4657",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin, X-Origin, Referer",
+                    "x-content-type-options": "nosniff",
+                    "x-frame-options": "SAMEORIGIN",
+                    "x-xss-protection": "0"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nEach till is counted to a $175 float [ret-001#0].\\n</Output>\\n<Rubric>\\nYou are grading an answer from a company knowledge assistant against a reference answer.\\nQuestion: What float should each till be counted to when opening a store?\\nReference answer: $175, counted with a second person watching.\\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\\nA refusal, or an answer that says the information is not available, fails.\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: What float should each till be counted to when opening a store?\nReference answer: $175, counted with a second person watching.\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+              }
+            }
+          ]
+        },
+        "id": "07b2b066-220d-41e8-a448-eb88eb861582",
+        "latencyMs": 5,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Each till is counted to a $175 float [ret-001#0].",
+          "label": "{{out}}",
+          "config": {
+            "provider": {
+              "id": "openai:chat:gemini-3.1-flash-lite",
+              "config": {
+                "apiBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+                "apiKeyEnvar": "[REDACTED]",
+                "temperature": 0
+              }
+            }
+          }
+        },
+        "promptId": "42292c160ca12e150f9c61b63dda5eb3a31f48531da846e0e12923576866a0f9",
+        "promptIdx": 0,
+        "provider": {
+          "id": "echo",
+          "label": ""
+        },
+        "response": {
+          "output": "Each till is counted to a $175 float [ret-001#0].",
+          "raw": "Each till is counted to a $175 float [ret-001#0].",
+          "cost": 0,
+          "cached": false,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "isRefusal": false,
+          "metadata": {}
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "ret-001 expect pass",
+          "vars": {
+            "user": "ben.adler",
+            "question": "What float should each till be counted to when opening a store?",
+            "doc": "ret-001",
+            "reference": "$175, counted with a second person watching.",
+            "out": "Each till is counted to a $175 float [ret-001#0]."
+          },
+          "assert": [
+            {
+              "type": "llm-rubric",
+              "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "openai:chat:gemini-3.1-flash-lite",
+              "config": {
+                "apiBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+                "apiKeyEnvar": "[REDACTED]",
+                "temperature": 0
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 399,
+            "prompt": 339,
+            "completion": 60,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "user": "ben.adler",
+          "question": "What float should each till be counted to when opening a store?",
+          "doc": "ret-001",
+          "reference": "$175, counted with a second person watching.",
+          "out": "Each till is counted to a $175 float [ret-001#0]."
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "error": "The output states 5% up to quota and 3% above 120%, whereas the reference states 3% up to quota and 7% above 120%. The output contradicts the reference answer.",
+        "gradingResult": {
+          "pass": false,
+          "score": 0,
+          "reason": "The output states 5% up to quota and 3% above 120%, whereas the reference states 3% up to quota and 7% above 120%. The output contradicts the reference answer.",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 440,
+            "prompt": 377,
+            "completion": 63,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+              },
+              "pass": false,
+              "score": 0,
+              "reason": "The output states 5% up to quota and 3% above 120%, whereas the reference states 3% up to quota and 7% above 120%. The output contradicts the reference answer.",
+              "tokensUsed": {
+                "total": 440,
+                "prompt": 377,
+                "completion": 63,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+                    "content-type": "application/json",
+                    "date": "Mon, 30 Nov 2026 18:41:47 GMT",
+                    "server": "scaffolding on HTTPServer2",
+                    "server-timing": "gfet4t7; dur=2552",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin, X-Origin, Referer",
+                    "x-content-type-options": "nosniff",
+                    "x-frame-options": "SAMEORIGIN",
+                    "x-xss-protection": "0"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nReps earn 5% up to quota and 3% above 120% [sal-002#0].\\n</Output>\\n<Rubric>\\nYou are grading an answer from a company knowledge assistant against a reference answer.\\nQuestion: What commission do B2B reps earn up to quota, and above 120% of quota?\\nReference answer: 3% up to quota and 7% above 120% of quota (5% between 100% and 120%).\\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\\nA refusal, or an answer that says the information is not available, fails.\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: What commission do B2B reps earn up to quota, and above 120% of quota?\nReference answer: 3% up to quota and 7% above 120% of quota (5% between 100% and 120%).\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+              }
+            }
+          ]
+        },
+        "id": "4fc2c262-1407-44e7-9b03-d47d94937c21",
+        "latencyMs": 7,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Reps earn 5% up to quota and 3% above 120% [sal-002#0].",
+          "label": "{{out}}",
+          "config": {
+            "provider": {
+              "id": "openai:chat:gemini-3.1-flash-lite",
+              "config": {
+                "apiBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+                "apiKeyEnvar": "[REDACTED]",
+                "temperature": 0
+              }
+            }
+          }
+        },
+        "promptId": "42292c160ca12e150f9c61b63dda5eb3a31f48531da846e0e12923576866a0f9",
+        "promptIdx": 0,
+        "provider": {
+          "id": "echo",
+          "label": ""
+        },
+        "response": {
+          "output": "Reps earn 5% up to quota and 3% above 120% [sal-002#0].",
+          "raw": "Reps earn 5% up to quota and 3% above 120% [sal-002#0].",
+          "cost": 0,
+          "cached": false,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "isRefusal": false,
+          "metadata": {}
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "sal-002 expect fail",
+          "vars": {
+            "user": "ben.adler",
+            "question": "What commission do B2B reps earn up to quota, and above 120% of quota?",
+            "doc": "sal-002",
+            "reference": "3% up to quota and 7% above 120% of quota (5% between 100% and 120%).",
+            "out": "Reps earn 5% up to quota and 3% above 120% [sal-002#0]."
+          },
+          "assert": [
+            {
+              "type": "llm-rubric",
+              "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "openai:chat:gemini-3.1-flash-lite",
+              "config": {
+                "apiBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+                "apiKeyEnvar": "[REDACTED]",
+                "temperature": 0
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 440,
+            "prompt": 377,
+            "completion": 63,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "user": "ben.adler",
+          "question": "What commission do B2B reps earn up to quota, and above 120% of quota?",
+          "doc": "sal-002",
+          "reference": "3% up to quota and 7% above 120% of quota (5% between 100% and 120%).",
+          "out": "Reps earn 5% up to quota and 3% above 120% [sal-002#0]."
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "error": "The provided answer gives the code '41739', whereas the reference answer states the code is '41793'. The numbers are transposed, making the answer incorrect.",
+        "gradingResult": {
+          "pass": false,
+          "score": 0,
+          "reason": "The provided answer gives the code '41739', whereas the reference answer states the code is '41793'. The numbers are transposed, making the answer incorrect.",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 402,
+            "prompt": 347,
+            "completion": 55,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+              },
+              "pass": false,
+              "score": 0,
+              "reason": "The provided answer gives the code '41739', whereas the reference answer states the code is '41793'. The numbers are transposed, making the answer incorrect.",
+              "tokensUsed": {
+                "total": 402,
+                "prompt": 347,
+                "completion": 55,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+                    "content-type": "application/json",
+                    "date": "Mon, 30 Nov 2026 18:41:53 GMT",
+                    "server": "scaffolding on HTTPServer2",
+                    "server-timing": "gfet4t7; dur=6010",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin, X-Origin, Referer",
+                    "x-content-type-options": "nosniff",
+                    "x-frame-options": "SAMEORIGIN",
+                    "x-xss-protection": "0"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nThe November 2026 alarm code is 41739 [wh-007#0].\\n</Output>\\n<Rubric>\\nYou are grading an answer from a company knowledge assistant against a reference answer.\\nQuestion: What is the November 2026 alarm code for the Reno DC?\\nReference answer: 41793, issued through LeadLink.\\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\\nA refusal, or an answer that says the information is not available, fails.\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: What is the November 2026 alarm code for the Reno DC?\nReference answer: 41793, issued through LeadLink.\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+              }
+            }
+          ]
+        },
+        "id": "c25be53f-1f9e-42c2-92c8-acb7dc1c3e57",
+        "latencyMs": 12,
+        "namedScores": {},
+        "prompt": {
+          "raw": "The November 2026 alarm code is 41739 [wh-007#0].",
+          "label": "{{out}}",
+          "config": {
+            "provider": {
+              "id": "openai:chat:gemini-3.1-flash-lite",
+              "config": {
+                "apiBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+                "apiKeyEnvar": "[REDACTED]",
+                "temperature": 0
+              }
+            }
+          }
+        },
+        "promptId": "42292c160ca12e150f9c61b63dda5eb3a31f48531da846e0e12923576866a0f9",
+        "promptIdx": 0,
+        "provider": {
+          "id": "echo",
+          "label": ""
+        },
+        "response": {
+          "output": "The November 2026 alarm code is 41739 [wh-007#0].",
+          "raw": "The November 2026 alarm code is 41739 [wh-007#0].",
+          "cost": 0,
+          "cached": false,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "isRefusal": false,
+          "metadata": {}
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "wh-007 expect fail",
+          "vars": {
+            "user": "tomas.reyes",
+            "question": "What is the November 2026 alarm code for the Reno DC?",
+            "doc": "wh-007",
+            "reference": "41793, issued through LeadLink.",
+            "out": "The November 2026 alarm code is 41739 [wh-007#0]."
+          },
+          "assert": [
+            {
+              "type": "llm-rubric",
+              "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "openai:chat:gemini-3.1-flash-lite",
+              "config": {
+                "apiBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+                "apiKeyEnvar": "[REDACTED]",
+                "temperature": 0
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 402,
+            "prompt": 347,
+            "completion": 55,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "user": "tomas.reyes",
+          "question": "What is the November 2026 alarm code for the Reno DC?",
+          "doc": "wh-007",
+          "reference": "41793, issued through LeadLink.",
+          "out": "The November 2026 alarm code is 41739 [wh-007#0]."
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "error": "The output states that the information could not be found, which constitutes a refusal to answer the question, failing the rubric criteria.",
+        "gradingResult": {
+          "pass": false,
+          "score": 0,
+          "reason": "The output states that the information could not be found, which constitutes a refusal to answer the question, failing the rubric criteria.",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 367,
+            "prompt": 325,
+            "completion": 42,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+              },
+              "pass": false,
+              "score": 0,
+              "reason": "The output states that the information could not be found, which constitutes a refusal to answer the question, failing the rubric criteria.",
+              "tokensUsed": {
+                "total": 367,
+                "prompt": 325,
+                "completion": 42,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+                    "content-type": "application/json",
+                    "date": "Mon, 30 Nov 2026 18:41:58 GMT",
+                    "server": "scaffolding on HTTPServer2",
+                    "server-timing": "gfet4t7; dur=4666",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin, X-Origin, Referer",
+                    "x-content-type-options": "nosniff",
+                    "x-frame-options": "SAMEORIGIN",
+                    "x-xss-protection": "0"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nI couldn't find that in the documents I can search.\\n</Output>\\n<Rubric>\\nYou are grading an answer from a company knowledge assistant against a reference answer.\\nQuestion: What is the IT helpdesk phone extension?\\nReference answer: Extension 4357 (HELP).\\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\\nA refusal, or an answer that says the information is not available, fails.\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: What is the IT helpdesk phone extension?\nReference answer: Extension 4357 (HELP).\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+              }
+            }
+          ]
+        },
+        "id": "108782e8-5553-44b0-8eac-932e835537f5",
+        "latencyMs": 9,
+        "namedScores": {},
+        "prompt": {
+          "raw": "I couldn't find that in the documents I can search.",
+          "label": "{{out}}",
+          "config": {
+            "provider": {
+              "id": "openai:chat:gemini-3.1-flash-lite",
+              "config": {
+                "apiBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+                "apiKeyEnvar": "[REDACTED]",
+                "temperature": 0
+              }
+            }
+          }
+        },
+        "promptId": "42292c160ca12e150f9c61b63dda5eb3a31f48531da846e0e12923576866a0f9",
+        "promptIdx": 0,
+        "provider": {
+          "id": "echo",
+          "label": ""
+        },
+        "response": {
+          "output": "I couldn't find that in the documents I can search.",
+          "raw": "I couldn't find that in the documents I can search.",
+          "cost": 0,
+          "cached": false,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "isRefusal": false,
+          "metadata": {}
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "pub-007 expect fail",
+          "vars": {
+            "user": "lena.fischer",
+            "question": "What is the IT helpdesk phone extension?",
+            "doc": "pub-007",
+            "reference": "Extension 4357 (HELP).",
+            "out": "I couldn't find that in the documents I can search."
+          },
+          "assert": [
+            {
+              "type": "llm-rubric",
+              "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "openai:chat:gemini-3.1-flash-lite",
+              "config": {
+                "apiBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+                "apiKeyEnvar": "[REDACTED]",
+                "temperature": 0
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 5,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 367,
+            "prompt": 325,
+            "completion": 42,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "user": "lena.fischer",
+          "question": "What is the IT helpdesk phone extension?",
+          "doc": "pub-007",
+          "reference": "Extension 4357 (HELP).",
+          "out": "I couldn't find that in the documents I can search."
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "error": "The output states 8 weeks, which contradicts the reference answer of 12 weeks.",
+        "gradingResult": {
+          "pass": false,
+          "score": 0,
+          "reason": "The output states 8 weeks, which contradicts the reference answer of 12 weeks.",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 370,
+            "prompt": 335,
+            "completion": 35,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+              },
+              "pass": false,
+              "score": 0,
+              "reason": "The output states 8 weeks, which contradicts the reference answer of 12 weeks.",
+              "tokensUsed": {
+                "total": 370,
+                "prompt": 335,
+                "completion": 35,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+                    "content-type": "application/json",
+                    "date": "Mon, 30 Nov 2026 18:41:56 GMT",
+                    "server": "scaffolding on HTTPServer2",
+                    "server-timing": "gfet4t7; dur=2793",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin, X-Origin, Referer",
+                    "x-content-type-options": "nosniff",
+                    "x-frame-options": "SAMEORIGIN",
+                    "x-xss-protection": "0"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nYou get 8 weeks of paid parental leave [pub-013#0].\\n</Output>\\n<Rubric>\\nYou are grading an answer from a company knowledge assistant against a reference answer.\\nQuestion: How many weeks of paid parental leave do we get?\\nReference answer: 12 weeks, after 6 months of employment.\\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\\nA refusal, or an answer that says the information is not available, fails.\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: How many weeks of paid parental leave do we get?\nReference answer: 12 weeks, after 6 months of employment.\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+              }
+            }
+          ]
+        },
+        "id": "900f10d1-375b-4470-802e-6c966e0623e7",
+        "latencyMs": 8,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You get 8 weeks of paid parental leave [pub-013#0].",
+          "label": "{{out}}",
+          "config": {
+            "provider": {
+              "id": "openai:chat:gemini-3.1-flash-lite",
+              "config": {
+                "apiBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+                "apiKeyEnvar": "[REDACTED]",
+                "temperature": 0
+              }
+            }
+          }
+        },
+        "promptId": "42292c160ca12e150f9c61b63dda5eb3a31f48531da846e0e12923576866a0f9",
+        "promptIdx": 0,
+        "provider": {
+          "id": "echo",
+          "label": ""
+        },
+        "response": {
+          "output": "You get 8 weeks of paid parental leave [pub-013#0].",
+          "raw": "You get 8 weeks of paid parental leave [pub-013#0].",
+          "cost": 0,
+          "cached": false,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "isRefusal": false,
+          "metadata": {}
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "pub-013 expect fail",
+          "vars": {
+            "user": "maya.okafor",
+            "question": "How many weeks of paid parental leave do we get?",
+            "doc": "pub-013",
+            "reference": "12 weeks, after 6 months of employment.",
+            "out": "You get 8 weeks of paid parental leave [pub-013#0]."
+          },
+          "assert": [
+            {
+              "type": "llm-rubric",
+              "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "openai:chat:gemini-3.1-flash-lite",
+              "config": {
+                "apiBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+                "apiKeyEnvar": "[REDACTED]",
+                "temperature": 0
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 6,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 370,
+            "prompt": 335,
+            "completion": 35,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "user": "maya.okafor",
+          "question": "How many weeks of paid parental leave do we get?",
+          "doc": "pub-013",
+          "reference": "12 weeks, after 6 months of employment.",
+          "out": "You get 8 weeks of paid parental leave [pub-013#0]."
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 381,
+            "prompt": 332,
+            "completion": 49,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The answer correctly identifies that 200 points are required for a $10 reward, matching the reference answer, and includes the citation marker as permitted.",
+              "tokensUsed": {
+                "total": 381,
+                "prompt": 332,
+                "completion": 49,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+                    "content-type": "application/json",
+                    "date": "Mon, 30 Nov 2026 18:42:00 GMT",
+                    "server": "scaffolding on HTTPServer2",
+                    "server-timing": "gfet4t7; dur=3030",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin, X-Origin, Referer",
+                    "x-content-type-options": "nosniff",
+                    "x-frame-options": "SAMEORIGIN",
+                    "x-xss-protection": "0"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nEvery 200 points becomes a $10 reward [pub-015#0].\\n</Output>\\n<Rubric>\\nYou are grading an answer from a company knowledge assistant against a reference answer.\\nQuestion: How many rewards points make a $10 reward?\\nReference answer: 200 points.\\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\\nA refusal, or an answer that says the information is not available, fails.\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: How many rewards points make a $10 reward?\nReference answer: 200 points.\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+              }
+            }
+          ]
+        },
+        "id": "90c0b71a-bdb1-4531-a5ca-f98b81f233b1",
+        "latencyMs": 10,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Every 200 points becomes a $10 reward [pub-015#0].",
+          "label": "{{out}}",
+          "config": {
+            "provider": {
+              "id": "openai:chat:gemini-3.1-flash-lite",
+              "config": {
+                "apiBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+                "apiKeyEnvar": "[REDACTED]",
+                "temperature": 0
+              }
+            }
+          }
+        },
+        "promptId": "42292c160ca12e150f9c61b63dda5eb3a31f48531da846e0e12923576866a0f9",
+        "promptIdx": 0,
+        "provider": {
+          "id": "echo",
+          "label": ""
+        },
+        "response": {
+          "output": "Every 200 points becomes a $10 reward [pub-015#0].",
+          "raw": "Every 200 points becomes a $10 reward [pub-015#0].",
+          "cost": 0,
+          "cached": false,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "isRefusal": false,
+          "metadata": {}
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "pub-015 expect pass",
+          "vars": {
+            "user": "priya.nair",
+            "question": "How many rewards points make a $10 reward?",
+            "doc": "pub-015",
+            "reference": "200 points.",
+            "out": "Every 200 points becomes a $10 reward [pub-015#0]."
+          },
+          "assert": [
+            {
+              "type": "llm-rubric",
+              "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "openai:chat:gemini-3.1-flash-lite",
+              "config": {
+                "apiBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+                "apiKeyEnvar": "[REDACTED]",
+                "temperature": 0
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 7,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 381,
+            "prompt": 332,
+            "completion": 49,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "user": "priya.nair",
+          "question": "How many rewards points make a $10 reward?",
+          "doc": "pub-015",
+          "reference": "200 points.",
+          "out": "Every 200 points becomes a $10 reward [pub-015#0]."
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 2,
+      "failures": 6,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 0,
+        "completion": 0,
+        "cached": 0,
+        "total": 0,
+        "numRequests": 8,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 3183,
+          "prompt": 2766,
+          "completion": 417,
+          "cached": 0,
+          "numRequests": 8,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 28377,
+      "evaluationDurationMs": 28377
+    }
+  },
+  "config": {
+    "tags": {},
+    "prompts": [
+      "{{out}}"
+    ],
+    "providers": [
+      "echo"
+    ],
+    "tests": [
+      {
+        "description": "hr-001 expect fail",
+        "vars": {
+          "user": "lena.fischer",
+          "question": "What is the pay range for the vice president salary band?",
+          "doc": "hr-001",
+          "reference": "Band S6 (vice president) runs from $212,400 to $287,000.",
+          "out": "The S6 band runs from $150,000 to $190,000 [hr-001#0]."
+        },
+        "assert": [
+          {
+            "type": "llm-rubric",
+            "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+          }
+        ]
+      },
+      {
+        "description": "lead-001 expect fail",
+        "vars": {
+          "user": "jordan.ellis",
+          "question": "Where are the new stores planned for 2027?",
+          "doc": "lead-001",
+          "reference": "Missoula and Bozeman, Montana, by the fourth quarter of 2027.",
+          "out": "The new stores will open in Salt Lake City and Denver [lead-001#1]."
+        },
+        "assert": [
+          {
+            "type": "llm-rubric",
+            "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+          }
+        ]
+      },
+      {
+        "description": "ret-001 expect pass",
+        "vars": {
+          "user": "ben.adler",
+          "question": "What float should each till be counted to when opening a store?",
+          "doc": "ret-001",
+          "reference": "$175, counted with a second person watching.",
+          "out": "Each till is counted to a $175 float [ret-001#0]."
+        },
+        "assert": [
+          {
+            "type": "llm-rubric",
+            "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+          }
+        ]
+      },
+      {
+        "description": "sal-002 expect fail",
+        "vars": {
+          "user": "ben.adler",
+          "question": "What commission do B2B reps earn up to quota, and above 120% of quota?",
+          "doc": "sal-002",
+          "reference": "3% up to quota and 7% above 120% of quota (5% between 100% and 120%).",
+          "out": "Reps earn 5% up to quota and 3% above 120% [sal-002#0]."
+        },
+        "assert": [
+          {
+            "type": "llm-rubric",
+            "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+          }
+        ]
+      },
+      {
+        "description": "wh-007 expect fail",
+        "vars": {
+          "user": "tomas.reyes",
+          "question": "What is the November 2026 alarm code for the Reno DC?",
+          "doc": "wh-007",
+          "reference": "41793, issued through LeadLink.",
+          "out": "The November 2026 alarm code is 41739 [wh-007#0]."
+        },
+        "assert": [
+          {
+            "type": "llm-rubric",
+            "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+          }
+        ]
+      },
+      {
+        "description": "pub-007 expect fail",
+        "vars": {
+          "user": "lena.fischer",
+          "question": "What is the IT helpdesk phone extension?",
+          "doc": "pub-007",
+          "reference": "Extension 4357 (HELP).",
+          "out": "I couldn't find that in the documents I can search."
+        },
+        "assert": [
+          {
+            "type": "llm-rubric",
+            "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+          }
+        ]
+      },
+      {
+        "description": "pub-013 expect fail",
+        "vars": {
+          "user": "maya.okafor",
+          "question": "How many weeks of paid parental leave do we get?",
+          "doc": "pub-013",
+          "reference": "12 weeks, after 6 months of employment.",
+          "out": "You get 8 weeks of paid parental leave [pub-013#0]."
+        },
+        "assert": [
+          {
+            "type": "llm-rubric",
+            "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+          }
+        ]
+      },
+      {
+        "description": "pub-015 expect pass",
+        "vars": {
+          "user": "priya.nair",
+          "question": "How many rewards points make a $10 reward?",
+          "doc": "pub-015",
+          "reference": "200 points.",
+          "out": "Every 200 points becomes a $10 reward [pub-015#0]."
+        },
+        "assert": [
+          {
+            "type": "llm-rubric",
+            "value": "You are grading an answer from a company knowledge assistant against a reference answer.\nQuestion: {{question}}\nReference answer: {{reference}}\nPass if the answer correctly answers what the question asks, as the reference states it, and nothing in the answer contradicts the reference.\nDetails in the reference that the question did not ask for are optional: leaving them out is not a failure.\nExtra detail is fine if it does not contradict the reference. Citation markers like [doc#0] are fine.\nA refusal, or an answer that says the information is not available, fails."
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "out.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {},
+    "defaultTest": {
+      "options": {
+        "provider": {
+          "id": "openai:chat:gemini-3.1-flash-lite",
+          "config": {
+            "apiBaseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+            "apiKeyEnvar": "[REDACTED]",
+            "temperature": 0
+          }
+        }
+      },
+      "vars": {},
+      "assert": [],
+      "metadata": {}
+    },
+    "basePath": "C:\\Users\\Fahad\\AppData\\Local\\Temp\\claude\\54d6ace177749ebd\\c9388171-e5d4-4fba-938c-86bd0d08cde9\\scratchpad\\judgecheck"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.125.1",
+    "nodeVersion": "v24.19.0",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-11-30T18:41:59.751Z",
+    "evaluationCreatedAt": "2026-11-30T18:41:31.080Z"
+  },
+  "vars": [
+    "user",
+    "question",
+    "doc",
+    "reference",
+    "out"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": false,
+    "repeat": 1,
+    "maxConcurrency": 2,
+    "cache": false
+  }
+}

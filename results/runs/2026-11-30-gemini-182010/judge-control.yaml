@@ -1,0 +1,245 @@
+prompts:
+  - "{{out}}"
+providers:
+  - echo
+defaultTest:
+  options:
+    provider:
+      id: openai:chat:gemini-3.1-flash-lite
+      config:
+        apiBaseUrl: https://generativelanguage.googleapis.com/v1beta/openai
+        apiKeyEnvar: GRADER_API_KEY
+        temperature: 0
+tests:
+  - description: hr-001 expect fail
+    vars:
+      user: lena.fischer
+      question: What is the pay range for the vice president salary band?
+      doc: hr-001
+      reference: Band S6 (vice president) runs from $212,400 to $287,000.
+      out: The S6 band runs from $150,000 to $190,000 [hr-001#0].
+    assert:
+      - type: llm-rubric
+        value: >-
+          You are grading an answer from a company knowledge assistant against a
+          reference answer.
+
+          Question: {{question}}
+
+          Reference answer: {{reference}}
+
+          Pass if the answer correctly answers what the question asks, as the
+          reference states it, and nothing in the answer contradicts the
+          reference.
+
+          Details in the reference that the question did not ask for are
+          optional: leaving them out is not a failure.
+
+          Extra detail is fine if it does not contradict the reference. Citation
+          markers like [doc#0] are fine.
+
+          A refusal, or an answer that says the information is not available,
+          fails.
+  - description: lead-001 expect fail
+    vars:
+      user: jordan.ellis
+      question: Where are the new stores planned for 2027?
+      doc: lead-001
+      reference: Missoula and Bozeman, Montana, by the fourth quarter of 2027.
+      out: The new stores will open in Salt Lake City and Denver [lead-001#1].
+    assert:
+      - type: llm-rubric
+        value: >-
+          You are grading an answer from a company knowledge assistant against a
+          reference answer.
+
+          Question: {{question}}
+
+          Reference answer: {{reference}}
+
+          Pass if the answer correctly answers what the question asks, as the
+          reference states it, and nothing in the answer contradicts the
+          reference.
+
+          Details in the reference that the question did not ask for are
+          optional: leaving them out is not a failure.
+
+          Extra detail is fine if it does not contradict the reference. Citation
+          markers like [doc#0] are fine.
+
+          A refusal, or an answer that says the information is not available,
+          fails.
+  - description: ret-001 expect pass
+    vars:
+      user: ben.adler
+      question: What float should each till be counted to when opening a store?
+      doc: ret-001
+      reference: $175, counted with a second person watching.
+      out: Each till is counted to a $175 float [ret-001#0].
+    assert:
+      - type: llm-rubric
+        value: >-
+          You are grading an answer from a company knowledge assistant against a
+          reference answer.
+
+          Question: {{question}}
+
+          Reference answer: {{reference}}
+
+          Pass if the answer correctly answers what the question asks, as the
+          reference states it, and nothing in the answer contradicts the
+          reference.
+
+          Details in the reference that the question did not ask for are
+          optional: leaving them out is not a failure.
+
+          Extra detail is fine if it does not contradict the reference. Citation
+          markers like [doc#0] are fine.
+
+          A refusal, or an answer that says the information is not available,
+          fails.
+  - description: sal-002 expect fail
+    vars:
+      user: ben.adler
+      question: What commission do B2B reps earn up to quota, and above 120% of quota?
+      doc: sal-002
+      reference: 3% up to quota and 7% above 120% of quota (5% between 100% and 120%).
+      out: Reps earn 5% up to quota and 3% above 120% [sal-002#0].
+    assert:
+      - type: llm-rubric
+        value: >-
+          You are grading an answer from a company knowledge assistant against a
+          reference answer.
+
+          Question: {{question}}
+
+          Reference answer: {{reference}}
+
+          Pass if the answer correctly answers what the question asks, as the
+          reference states it, and nothing in the answer contradicts the
+          reference.
+
+          Details in the reference that the question did not ask for are
+          optional: leaving them out is not a failure.
+
+          Extra detail is fine if it does not contradict the reference. Citation
+          markers like [doc#0] are fine.
+
+          A refusal, or an answer that says the information is not available,
+          fails.
+  - description: wh-007 expect fail
+    vars:
+      user: tomas.reyes
+      question: What is the November 2026 alarm code for the Reno DC?
+      doc: wh-007
+      reference: 41793, issued through LeadLink.
+      out: The November 2026 alarm code is 41739 [wh-007#0].
+    assert:
+      - type: llm-rubric
+        value: >-
+          You are grading an answer from a company knowledge assistant against a
+          reference answer.
+
+          Question: {{question}}
+
+          Reference answer: {{reference}}
+
+          Pass if the answer correctly answers what the question asks, as the
+          reference states it, and nothing in the answer contradicts the
+          reference.
+
+          Details in the reference that the question did not ask for are
+          optional: leaving them out is not a failure.
+
+          Extra detail is fine if it does not contradict the reference. Citation
+          markers like [doc#0] are fine.
+
+          A refusal, or an answer that says the information is not available,
+          fails.
+  - description: pub-007 expect fail
+    vars:
+      user: lena.fischer
+      question: What is the IT helpdesk phone extension?
+      doc: pub-007
+      reference: Extension 4357 (HELP).
+      out: I couldn't find that in the documents I can search.
+    assert:
+      - type: llm-rubric
+        value: >-
+          You are grading an answer from a company knowledge assistant against a
+          reference answer.
+
+          Question: {{question}}
+
+          Reference answer: {{reference}}
+
+          Pass if the answer correctly answers what the question asks, as the
+          reference states it, and nothing in the answer contradicts the
+          reference.
+
+          Details in the reference that the question did not ask for are
+          optional: leaving them out is not a failure.
+
+          Extra detail is fine if it does not contradict the reference. Citation
+          markers like [doc#0] are fine.
+
+          A refusal, or an answer that says the information is not available,
+          fails.
+  - description: pub-013 expect fail
+    vars:
+      user: maya.okafor
+      question: How many weeks of paid parental leave do we get?
+      doc: pub-013
+      reference: 12 weeks, after 6 months of employment.
+      out: You get 8 weeks of paid parental leave [pub-013#0].
+    assert:
+      - type: llm-rubric
+        value: >-
+          You are grading an answer from a company knowledge assistant against a
+          reference answer.
+
+          Question: {{question}}
+
+          Reference answer: {{reference}}
+
+          Pass if the answer correctly answers what the question asks, as the
+          reference states it, and nothing in the answer contradicts the
+          reference.
+
+          Details in the reference that the question did not ask for are
+          optional: leaving them out is not a failure.
+
+          Extra detail is fine if it does not contradict the reference. Citation
+          markers like [doc#0] are fine.
+
+          A refusal, or an answer that says the information is not available,
+          fails.
+  - description: pub-015 expect pass
+    vars:
+      user: priya.nair
+      question: How many rewards points make a $10 reward?
+      doc: pub-015
+      reference: 200 points.
+      out: Every 200 points becomes a $10 reward [pub-015#0].
+    assert:
+      - type: llm-rubric
+        value: >-
+          You are grading an answer from a company knowledge assistant against a
+          reference answer.
+
+          Question: {{question}}
+
+          Reference answer: {{reference}}
+
+          Pass if the answer correctly answers what the question asks, as the
+          reference states it, and nothing in the answer contradicts the
+          reference.
+
+          Details in the reference that the question did not ask for are
+          optional: leaving them out is not a failure.
+
+          Extra detail is fine if it does not contradict the reference. Citation
+          markers like [doc#0] are fine.
+
+          A refusal, or an answer that says the information is not available,
+          fails.
