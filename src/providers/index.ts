@@ -14,6 +14,13 @@ function openAIKey(config: Config): string {
 const baseUrl = (config: Config): { baseUrl?: string } =>
   config.OPENAI_BASE_URL ? { baseUrl: config.OPENAI_BASE_URL } : {};
 
+function geminiKey(config: Config): string {
+  if (!config.GEMINI_API_KEY) {
+    throw new Error("PROVIDER=gemini needs GEMINI_API_KEY. Set it in .env, or use PROVIDER=fake for offline runs.");
+  }
+  return config.GEMINI_API_KEY;
+}
+
 export function createEmbeddingProvider(config: Config): EmbeddingProvider {
   switch (config.PROVIDER) {
     case "fake":
@@ -23,6 +30,13 @@ export function createEmbeddingProvider(config: Config): EmbeddingProvider {
         apiKey: openAIKey(config),
         ...baseUrl(config),
         model: config.OPENAI_EMBEDDING_MODEL,
+        dimensions: config.EMBEDDING_DIM,
+      });
+    case "gemini":
+      return new OpenAIEmbeddingProvider({
+        apiKey: geminiKey(config),
+        baseUrl: config.GEMINI_BASE_URL,
+        model: config.GEMINI_EMBEDDING_MODEL,
         dimensions: config.EMBEDDING_DIM,
       });
   }
@@ -38,6 +52,13 @@ export function createChatProvider(config: Config): ChatProvider {
         ...baseUrl(config),
         model: config.OPENAI_CHAT_MODEL,
         temperature: config.OPENAI_TEMPERATURE,
+      });
+    case "gemini":
+      return new OpenAIChatProvider({
+        apiKey: geminiKey(config),
+        baseUrl: config.GEMINI_BASE_URL,
+        model: config.GEMINI_CHAT_MODEL,
+        temperature: config.GEMINI_TEMPERATURE,
       });
   }
 }

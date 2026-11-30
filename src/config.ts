@@ -4,13 +4,20 @@ const flag = z.enum(["true", "false"]).default("false").transform((v) => v === "
 
 const EnvSchema = z.object({
   DATABASE_URL: z.url().default("postgres://rag:rag@localhost:5433/rag"),
-  PROVIDER: z.enum(["openai", "fake"]).default("openai"),
+  PROVIDER: z.enum(["openai", "gemini", "fake"]).default("openai"),
   OPENAI_API_KEY: z.string().optional(),
   OPENAI_BASE_URL: z.url().optional(),
   OPENAI_CHAT_MODEL: z.string().default("gpt-4o-mini"),
   OPENAI_EMBEDDING_MODEL: z.string().default("text-embedding-3-small"),
   /** Optional: reasoning models reject a temperature. */
   OPENAI_TEMPERATURE: z.coerce.number().min(0).max(2).optional(),
+  GEMINI_API_KEY: z.string().optional(),
+  /** Google's OpenAI-compatible endpoint, so one client serves both providers. */
+  GEMINI_BASE_URL: z.url().default("https://generativelanguage.googleapis.com/v1beta/openai"),
+  GEMINI_CHAT_MODEL: z.string().default("gemini-2.5-flash"),
+  /** Supports 768, 1536 or 3072 output dimensions, so the 1536 schema fits. */
+  GEMINI_EMBEDDING_MODEL: z.string().default("gemini-embedding-001"),
+  GEMINI_TEMPERATURE: z.coerce.number().min(0).max(2).optional(),
   EMBEDDING_DIM: z.coerce.number().int().positive().default(1536),
   PORT: z.coerce.number().int().positive().default(3000),
   HOST: z.string().default("127.0.0.1"),
