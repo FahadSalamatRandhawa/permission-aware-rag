@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { FakeEmbeddingProvider } from "../../src/providers/fake.js";
 import { OpenAIChatProvider, OpenAIEmbeddingProvider } from "../../src/providers/openai.js";
+import { retryDelayMs } from "../../src/providers/openaiClient.js";
 
 const cosine = (a: number[], b: number[]): number => a.reduce((s, x, i) => s + x * (b[i] ?? 0), 0);
 
@@ -121,5 +122,25 @@ describe("OpenAIChatProvider", () => {
     );
     const r = await new OpenAIChatProvider({ apiKey: "k", model: "m", fetch: fetchMock }).complete({ system: "S", user: "U", maxTokens: 10 });
     expect(r.text).toBe("");
+  });
+});
+
+describe("retryDelayMs", () => {
+  const none = new Headers();
+
+  it("prefers the Retry-After header", () => {
+    expect(retryDelayMs(new Headers({ "retry-after": "7" }), "", 0)).toBe(7000);
+  });
+
+  it("uses the retryDelay hint in a Google 429 body", () => {
+    const body = JSON.stringify([{ error: { details: [{ retryDelay: "17s" }] } }]);
+    expect(retryDelayMs(none, body, 0)).toBe(17_250);
+  });
+
+  it("falls back to exponential backoff, capped at a minute", () => {
+    expect(retryDelayMs(none, "", 0)).toBe(1000);
+    expect(retryDelayMs(none, "", 3)).toBe(8000);
+    expect(retryDelayMs(none, "", 10)).toBe(60_000);
+    expect(retryDelayMs(new Headers({ "retry-after": "3600" }), "", 0)).toBe(60_000);
   });
 });
